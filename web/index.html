@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CedarC — Hacker Dashboard</title>
+
+  <!-- CodeMirror 5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Top bar ───────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <span class="logo">CedarC</span>
+
+    <div class="controls">
+      <select id="preset" title="Load example">
+        <option value="factorial">Factorial</option>
+        <option value="arrays">Arrays</option>
+        <option value="loops">Loops</option>
+      </select>
+
+      <label class="toggle-label">
+        <input type="checkbox" id="optToggle" /> Optimize
+      </label>
+
+      <label class="toggle-label">
+        <input type="checkbox" id="bytecodeToggle" /> Bytecode
+      </label>
+
+      <label class="toggle-label steps-label">
+        Max steps:
+        <input type="number" id="maxSteps" value="1000000" min="1" />
+      </label>
+
+      <button id="runBtn">▶ Run</button>
+    </div>
+  </header>
+
+  <!-- ── Main area ─────────────────────────────────────────────────── -->
+  <main class="workspace">
+
+    <!-- Left: editor -->
+    <section class="pane editor-pane">
+      <div class="pane-header editor-header">SOURCE</div>
+      <div id="editorWrapper" class="editor-wrapper">
+        <textarea id="editor"></textarea>
+      </div>
+    </section>
+
+    <!-- Middle: stdin input -->
+    <section class="pane input-pane">
+      <div class="pane-header input-header">STDIN / INPUT</div>
+      <textarea id="inputArea" class="input-area" placeholder="Enter inputs, one integer per line" spellcheck="false"></textarea>
+    </section>
+
+    <!-- Right: output panels -->
+    <section class="pane output-col">
+
+      <!-- Output (stdout) -->
+      <div class="output-pane">
+        <div class="pane-header output-header">OUTPUT</div>
+        <pre id="outputBox" class="output-box"></pre>
+      </div>
+
+      <!-- Bytecode / Error -->
+      <div class="output-pane bytecode-pane" id="bytecodePane">
+        <div class="pane-header" id="bytecodeHeader">BYTECODE</div>
+        <pre id="bytecodeBox" class="output-box bytecode-box"></pre>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

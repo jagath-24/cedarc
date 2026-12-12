@@ -1,0 +1,296 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   CedarC Hacker Dashboard — dark sci-fi stylesheet
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Reset & base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:   #00ff88;
+  --cyan:    #00d4ff;
+  --magenta: #ff006e;
+  --bg:      #0a0a0f;
+  --panel:   #0d0d14;
+  --border:  #1a1a2e;
+  --text:    #c8d6e5;
+  --dim:     #5a6a7a;
+}
+
+/* Dot-grid background */
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='1' cy='1' r='1' fill='white' fill-opacity='0.05'/%3E%3C/svg%3E");
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Scrollbars ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0a14; }
+::-webkit-scrollbar-thumb { background: #2a2a4a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* ── Top bar ─────────────────────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1.25rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 1px solid var(--green);
+  backdrop-filter: blur(4px);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--green);
+  text-shadow: 0 0 10px var(--green), 0 0 30px var(--green);
+  margin-right: 0.5rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Run button */
+#runBtn {
+  background: var(--green);
+  color: #000;
+  border: none;
+  padding: 0.4rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: 3px;
+  box-shadow: 0 0 8px var(--green), 0 0 20px rgba(0,255,136,0.3);
+  transition: box-shadow 0.2s, background 0.2s;
+}
+#runBtn:hover {
+  background: #33ffaa;
+  box-shadow: 0 0 14px var(--green), 0 0 36px rgba(0,255,136,0.5);
+}
+#runBtn:active { transform: scale(0.97); }
+
+/* Checkboxes / labels */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--dim);
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-label input[type="checkbox"] { accent-color: var(--green); cursor: pointer; }
+
+/* Max-steps input */
+.steps-label input[type="number"] {
+  background: #0d0d1a;
+  border: 1px solid #2a2a4a;
+  color: var(--cyan);
+  font-family: inherit;
+  font-size: 0.82rem;
+  padding: 0.2rem 0.4rem;
+  width: 90px;
+  border-radius: 3px;
+}
+.steps-label input[type="number"]:focus { outline: none; border-color: var(--cyan); }
+
+/* Preset select */
+#preset {
+  background: #0d0d1a;
+  border: 1px solid #2a2a4a;
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+#preset:focus { outline: none; border-color: var(--green); }
+
+/* ── Workspace (two-panel layout) ────────────────────────────────────────── */
+.workspace {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+  padding: 0.75rem;
+  gap: 0.75rem;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+/* ── Pane headers ────────────────────────────────────────────────────────── */
+.pane-header {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 0.3rem 0.75rem;
+  background: rgba(0,0,0,0.4);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.editor-header  { color: var(--green);   text-shadow: 0 0 6px var(--green); }
+.output-header  { color: var(--green);   text-shadow: 0 0 6px var(--green); }
+#bytecodeHeader { color: var(--cyan);    text-shadow: 0 0 6px var(--cyan);  }
+#bytecodeHeader.error-mode { color: var(--magenta); text-shadow: 0 0 6px var(--magenta); }
+
+/* ── Editor pane ─────────────────────────────────────────────────────────── */
+.editor-pane {
+  box-shadow: 0 0 8px var(--green), inset 0 0 8px rgba(0,255,136,0.03);
+  position: relative;
+}
+
+.editor-wrapper {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* CodeMirror fills its wrapper */
+.editor-wrapper .CodeMirror {
+  height: 100%;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ── Scanning animation (shown while run is in-flight) ───────────────────── */
+@keyframes scanning {
+  0%   { top: 0;    opacity: 0.9; }
+  95%  { top: 100%; opacity: 0.9; }
+  100% { top: 100%; opacity: 0;   }
+}
+
+.editor-wrapper.running::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  box-shadow: 0 0 10px var(--green);
+  animation: scanning 1.2s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Output column (right side: two stacked panels) ─────────────────────── */
+.output-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.output-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: 0 0 8px var(--green), inset 0 0 8px rgba(0,255,136,0.05);
+  overflow: hidden;
+}
+
+/* Bytecode / error pane uses cyan glow by default */
+.bytecode-pane {
+  box-shadow: 0 0 8px var(--cyan), inset 0 0 8px rgba(0,212,255,0.05);
+  transition: opacity 0.3s;
+}
+.bytecode-pane.error-mode {
+  box-shadow: 0 0 8px var(--magenta), inset 0 0 8px rgba(255,0,110,0.05);
+}
+.bytecode-pane.hidden { opacity: 0; pointer-events: none; }
+
+/* Output content areas */
+.output-box {
+  flex: 1;
+  overflow: auto;
+  padding: 0.65rem 0.85rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--green);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.bytecode-box { color: var(--cyan); }
+.bytecode-pane.error-mode .bytecode-box { color: var(--magenta); }
+
+/* ── Responsive: stack panels on narrow screens ──────────────────────────── */
+@media (max-width: 768px) {
+  .workspace {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .pane { flex: none; height: 45vh; }
+  .output-col { flex: none; height: auto; }
+  .output-pane { flex: none; height: 30vh; }
+}
+
+/* ── Input (stdin) pane ──────────────────────────────────────────────────── */
+.input-pane {
+  flex: 0 0 220px;
+  box-shadow: 0 0 8px var(--cyan), inset 0 0 8px rgba(0,212,255,0.03);
+}
+
+.input-header {
+  color: var(--cyan);
+  text-shadow: 0 0 6px var(--cyan);
+}
+
+.input-area {
+  flex: 1;
+  resize: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--cyan);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  padding: 0.65rem 0.85rem;
+  caret-color: var(--cyan);
+  overflow-y: auto;
+}
+
+.input-area::placeholder {
+  color: var(--dim);
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .input-pane { flex: none; height: 20vh; }
+}
