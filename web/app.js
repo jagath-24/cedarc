@@ -12,10 +12,28 @@ const ARRAYS_PRESET =
 const LOOPS_PRESET =
 `int main() { int sum = 0;  int i = 0; for (i = 0; i < 5; i = i + 1) { sum = sum + i; } print(sum); return 0; }`;
 
+const STRING_DEMO_PRESET =
+`int main() {
+    string name;
+    name = readString();
+    string greeting;
+    greeting = "Hello, " + name + "!";
+    print(greeting);
+    print(length(greeting));
+    int i;
+    i = 0;
+    while (i < length(name)) {
+        print(charAt(name, i));
+        i = i + 1;
+    }
+    return 0;
+}`;
+
 const PRESETS = {
-  factorial: FACTORIAL_PRESET,
-  arrays:    ARRAYS_PRESET,
-  loops:     LOOPS_PRESET,
+  factorial:   FACTORIAL_PRESET,
+  arrays:      ARRAYS_PRESET,
+  loops:       LOOPS_PRESET,
+  string_demo: STRING_DEMO_PRESET,
 };
 
 // ── CodeMirror editor ─────────────────────────────────────────────────────────
